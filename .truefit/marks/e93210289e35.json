@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "只杀掉并报告，不替你作答（ADR 0003）。",
+  "source": "README.md:66",
+  "why": "a limit stated to the user: the tool answers no prompt; nothing it does could break this"
+}

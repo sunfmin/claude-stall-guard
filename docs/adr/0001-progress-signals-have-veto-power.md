@@ -7,4 +7,5 @@ We therefore define progress as a disjunction — new output OR CPU time advanci
 ## Consequences
 
 - Livelocks (CPU forging progress) and prompts shadowed by heartbeat/telemetry traffic (network forging progress) are *never* detected. These are accepted missed-hang classes, not bugs to fix by weakening a signal's veto.
+- Holding an idle connection is no progress: only traffic counters that move count, since a process stuck at a prompt often keeps a keepalive open.
 - One threshold (`--idle`) governs the verdict; there are deliberately no per-signal thresholds or weights.

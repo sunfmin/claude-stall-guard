@@ -11,7 +11,8 @@
   `bin/stall-guard --help`。
 - `hooks/pretooluse.py`：Claude Code 的 PreToolUse hook（需 Claude Code ≥ 2.1.152），
   把 Bash 命令改写成 `stall-guard -c '<原命令>'`，并按原命令镜像权限规则（ADR 0004）。
-- `bin/stall-guard-hook`：在 `~/.claude/settings.json` 里增删自己的那条 hook，
+- hook 会跳过：后台任务、含 `sudo` 的命令、已包装的命令、廉价只读命令、`STALL_GUARD_DISABLE=1` 时的一切。
+- `bin/stall-guard-hook`：在 `~/.claude/settings.json` 里只增删自己的那一条 PreToolUse 条目，其他 hook 与配置一概不动；任何写入前自动备份 `settings.json.bak-<时间戳>`。
   见 `bin/stall-guard-hook --help`。
 - `install.sh`、`packaging/`：脚本安装与 Homebrew 打包。
 - `tests/`：测试与可复现卡死的示例脚本。
@@ -48,8 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/sunfmin/claude-stall-guard/main/ins
 bash install.sh --uninstall # 在 clone 里卸载
 ```
 
-只对新开的 Claude Code 会话生效。`STALL_GUARD_DISABLE=1` 时 hook 不包装任何命令；
-对单条命令可加 `STALL_GUARD_IDLE=300` 这类前缀，hook 会把它提升到包装器上。
+只对新开的 Claude Code 会话生效。对单条命令可加 `STALL_GUARD_IDLE=300` 这类前缀，hook 会把它提升到包装器上。
 
 ## 测试
 
