@@ -1,7 +1,4 @@
 {
-  "docs/adr/0001-progress-signals-have-veto-power.md": {
-    "paragraph": 611
-  },
   "docs/adr/0002-dissolve-prompts-instead-of-detecting-them.md": {
     "paragraph": 687
   },
