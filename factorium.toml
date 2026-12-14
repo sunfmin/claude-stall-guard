@@ -6,7 +6,6 @@ regenerated = [".docfit/baseline.json"]
 
 [gate.left_out]
 slimfit = "no project file slimfit detects: Python scripts tested by shell scripts; its suite is to be written by hand"
-truefit = "its README and ADR candidates are not yet marked, and tests/fake-installer.sh is not yet declared"
 
 # A cut writes the formula from the tag's source archive and pushes it to the tap.
 [cut]
@@ -15,4 +14,4 @@ formula = "sunfmin/tap/claude-stall-guard"
 limit = 600
 
 [idle]
-tasks = "docfit --version && docfit next --all"
+tasks = "truefit --version && docfit --version && truefit next --all && docfit next --all"
