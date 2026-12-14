@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Rule sources the hook cannot see (CLI `--allowedTools`, session-scoped always-allow) still prompt.",
+  "source": "docs/adr/0004-hook-mirrors-permission-rules.md:14",
+  "why": "Claude Code's behaviour: rule sources the hook never sees prompt as they always do"
+}

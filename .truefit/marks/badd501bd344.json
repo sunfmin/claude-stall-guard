@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "A tool that does something destructive on EOF is broken in every CI pipeline; we don't owe it protection.",
+  "source": "docs/adr/0002-dissolve-prompts-instead-of-detecting-them.md:7",
+  "why": "the reason for ADR 0002's choice, not a behaviour of the tool"
+}
