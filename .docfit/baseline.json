@@ -1,11 +1,4 @@
 {
-  "README.md": {
-    "bytes": 7567,
-    "measurements": 3,
-    "pointers": [
-      "pretooluse.py"
-    ]
-  },
   "docs/adr/0001-progress-signals-have-veto-power.md": {
     "paragraph": 611
   },
