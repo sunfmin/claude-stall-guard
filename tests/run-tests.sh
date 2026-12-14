@@ -1,6 +1,16 @@
 #!/bin/bash
 # Test suite for stall-guard + the PreToolUse hook.
 cd "$(dirname "$0")/.." || exit 1
+
+# --list: each test's name, one per line, as a run prints it (truefit.toml's
+# [promises] tests reads this to find the tests a promise names).
+if [ "${1:-}" = --list ]; then
+  sed -n -e 's/^run_case "\([^"]*\)".*/\1/p' \
+    -e 's/^\(.* \)\{0,1\}skip_case "\([^"]*\)".*/hook skips \2/p' \
+    -e 's/.*note "PASS  \([^"]*\)".*/\1/p' tests/run-tests.sh \
+    | grep -v '[$\\]'   # not the lines that print a name held in a variable
+  exit 0
+fi
 GUARD=bin/stall-guard
 PASS=0
 FAIL=0
@@ -43,7 +53,7 @@ note "── stall-guard core ──"
 
 # stdin=/dev/null: stdin-reading prompts self-resolve via EOF — no stall, no kill
 run_case "stdin-EOF self-resolves y/N prompt" 0 "installed." "STALL DETECTED" 8 -- \
-  "$GUARD" --idle 20 -c 'bash tests/fake-installer.sh'
+  "$GUARD" --idle 20 -c 'bash tests/yn-prompt.sh'
 
 run_case "stdin-EOF self-resolves password prompt" 0 "authenticated." "STALL DETECTED" 8 -- \
   "$GUARD" --idle 20 -c 'bash tests/password-prompt.sh'
@@ -74,6 +84,17 @@ run_case "slow output NOT killed" 0 "finished" "STALL DETECTED" 15 -- \
 
 run_case "net-active silent NOT killed" 0 "net-done" "STALL DETECTED" 20 -- \
   "$GUARD" --idle 5 -c 'bash tests/net-quiet.sh'
+
+# an open connection that moves no bytes is no progress
+run_case "idle connection killed" 99 "STALL DETECTED" "" 12 -- \
+  "$GUARD" --idle 3 -c 'bash tests/net-idle-conn.sh'
+
+# without nettop, network detection is given up: the net-active worker is killed
+NONETTOP=$(mktemp -d)
+for p in python3 bash; do ln -s "$(command -v "$p")" "$NONETTOP/$p"; done
+run_case "no nettop: network detection given up" 99 "STALL DETECTED" "" 12 -- \
+  env PATH="$NONETTOP" SHELL=/bin/sh "$GUARD" --idle 3 -c 'bash tests/net-quiet.sh'
+rm -rf "$NONETTOP"
 
 run_case "exit code passthrough" 7 "" "STALL DETECTED" 8 -- \
   "$GUARD" -c 'exit 7'
@@ -135,6 +156,7 @@ skip_case "sudo (GUI askpass)" '{"tool_name":"Bash","tool_input":{"command":"SUD
 skip_case "already wrapped" '{"tool_name":"Bash","tool_input":{"command":"bin/stall-guard -c ls"}}'
 skip_case "cheap command (git status)" '{"tool_name":"Bash","tool_input":{"command":"git status"}}'
 skip_case "non-Bash tool" '{"tool_name":"Read","tool_input":{"file_path":"/etc/hosts"}}'
+STALL_GUARD_DISABLE=1 skip_case "everything when STALL_GUARD_DISABLE=1" '{"tool_name":"Bash","tool_input":{"command":"npm init"}}'
 
 # a cheap prefix must NOT exempt a compound command from guarding
 out=$(hook_out '{"tool_name":"Bash","tool_input":{"command":"echo starting && bash tests/blocked-prompt.sh"}}')

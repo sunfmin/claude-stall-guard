@@ -1,6 +1,6 @@
 #!/bin/bash
 # Simulates a package installer that asks for confirmation.
-echo "fake-installer v1.0"
+echo "yn-prompt v1.0"
 echo "Resolving dependencies..."
 sleep 1
 echo "Need to install 3 packages (12 MB)."

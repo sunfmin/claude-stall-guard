@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "It never remediates — no auto-answering, no advisory mode, no suspend-for-inspection.",
+  "source": "docs/adr/0003-kill-and-report-the-agent-is-the-judge.md:3",
+  "why": "a scope decision: no code path answers or suspends; it states what the tool does not do"
+}

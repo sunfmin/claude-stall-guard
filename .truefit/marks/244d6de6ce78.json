@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Livelocks (CPU forging progress) and prompts shadowed by heartbeat/telemetry traffic (network forging progress) are *never* detected.",
+  "source": "docs/adr/0001-progress-signals-have-veto-power.md:7",
+  "why": "a known limit of the design (ADR 0001's consequence), not a behaviour the tool owes"
+}
