@@ -277,10 +277,13 @@ def probe_group(pids):
 
 
 def kill_group(proc):
-    """SIGTERM the child's process group, give it 2s, then SIGKILL."""
+    """SIGTERM the child's process group, give it 2s, then SIGKILL.
+
+    macOS answers EPERM, not ESRCH, to a group holding only zombies: the
+    group is the child's own session, so either means it is already gone."""
     try:
         os.killpg(proc.pid, signal.SIGTERM)
-    except ProcessLookupError:
+    except (ProcessLookupError, PermissionError):
         return
     try:
         proc.wait(timeout=2.0)
@@ -288,7 +291,7 @@ def kill_group(proc):
         pass
     try:
         os.killpg(proc.pid, signal.SIGKILL)
-    except ProcessLookupError:
+    except (ProcessLookupError, PermissionError):
         pass
     try:
         proc.wait(timeout=2.0)
@@ -349,7 +352,7 @@ def main():
     def forward(sig, _frame):
         try:
             os.killpg(proc.pid, sig)
-        except ProcessLookupError:
+        except (ProcessLookupError, PermissionError):
             pass
     for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(s, forward)
