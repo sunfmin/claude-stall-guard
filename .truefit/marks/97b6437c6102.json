@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "只对新开的 Claude Code 会话生效。",
+  "source": "README.md:52",
+  "why": "Claude Code's behaviour (it reads hooks at session start), not this tool's"
+}

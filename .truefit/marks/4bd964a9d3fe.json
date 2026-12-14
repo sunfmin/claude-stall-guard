@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The kill is forced by the execution model: the Bash tool is synchronous, so a report is only delivered when the command exits, and exiting requires killing the group (SIGSTOP would leak frozen groups nobody can resume).",
+  "source": "docs/adr/0003-kill-and-report-the-agent-is-the-judge.md:3",
+  "why": "the reason for killing (ADR 0003's context); the kill itself is held by EOF-immune blocked prompt killed"
+}

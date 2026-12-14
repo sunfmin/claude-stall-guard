@@ -1,23 +1,4 @@
 {
-  "README.md": {
-    "bytes": 7567,
-    "measurements": 3,
-    "pointers": [
-      "pretooluse.py"
-    ]
-  },
-  "docs/adr/0001-progress-signals-have-veto-power.md": {
-    "paragraph": 611
-  },
-  "docs/adr/0002-dissolve-prompts-instead-of-detecting-them.md": {
-    "paragraph": 687
-  },
-  "docs/adr/0003-kill-and-report-the-agent-is-the-judge.md": {
-    "paragraph": 752
-  },
-  "docs/adr/0004-hook-mirrors-permission-rules.md": {
-    "paragraph": 821
-  },
   "docs/agents/domain.md": {
     "pointers": [
       "ADR-0007",
