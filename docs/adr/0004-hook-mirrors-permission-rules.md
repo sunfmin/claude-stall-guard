@@ -1,6 +1,8 @@
 # The hook mirrors permission rules against the original command
 
-Claude Code evaluates permission rules against the *rewritten* command (verified empirically, 2026-06: an allow rule for the original command stops matching once the hook wraps it; a deny rule on the original degrades to a confirmation prompt). So enabling the hook silently breaks every Bash allowlist entry the user has and defangs their deny rules. We make the hook permission-aware: it reads the standard settings files (user, project, local), conservatively re-implements the documented Bash rule matching against the *original* command, and emits the decision alongside the rewrite — deny → `permissionDecision: "deny"`, allow → `"allow"` + `updatedInput` (verified to run promptless), ask or *any uncertainty* → wrap with no decision, which falls back to the normal confirmation prompt showing the wrapped command.
+Claude Code evaluates permission rules against the *rewritten* command (verified empirically, 2026-06: an allow rule for the original command stops matching once the hook wraps it; a deny rule on the original degrades to a confirmation prompt). So enabling the hook silently breaks every Bash allowlist entry the user has and defangs their deny rules.
+
+We make the hook permission-aware: it reads the standard settings files (user, project, local), conservatively re-implements the documented Bash rule matching against the *original* command, and emits the decision alongside the rewrite — deny → `permissionDecision: "deny"`, allow → `"allow"` + `updatedInput` (verified to run promptless), ask or *any uncertainty* → wrap with no decision, which falls back to the normal confirmation prompt showing the wrapped command.
 
 ## Considered options
 

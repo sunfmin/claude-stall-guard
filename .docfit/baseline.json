@@ -1,7 +1,4 @@
 {
-  "docs/adr/0004-hook-mirrors-permission-rules.md": {
-    "paragraph": 821
-  },
   "docs/agents/domain.md": {
     "pointers": [
       "ADR-0007",
