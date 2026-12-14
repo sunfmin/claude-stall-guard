@@ -65,7 +65,7 @@ bin/stall-guard --idle 60 -c './slow-build'        # 调大阈值
 bin/stall-guard -- python3 setup.py install        # argv 形式
 ```
 
-对比：`bin/stall-guard -c 'bash tests/fake-installer.sh'`（普通的读 stdin 提示）
+对比：`bin/stall-guard -c 'bash tests/yn-prompt.sh'`（普通的读 stdin 提示）
 会因 EOF **直接跑完**，根本不触发检测——这正是设计的第一层。
 
 ## 在本仓库内试验 hook（项目本地，不影响全局）

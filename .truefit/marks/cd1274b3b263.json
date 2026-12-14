@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "**Accept the breakage** — rejected: a tool whose pitch is removing friction must not silently add a permission prompt to every wrapped command.",
+  "source": "docs/adr/0004-hook-mirrors-permission-rules.md:7",
+  "why": "a rejected option's reason; ADR 0004's promises are its mirror's, registered"
+}

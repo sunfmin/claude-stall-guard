@@ -1,0 +1,74 @@
+# What truefit holds of claude-stall-guard (`truefit --help`): each promise
+# README.md and the ADRs make, tied to the tests in tests/run-tests.sh.
+
+[promises]
+sources = ["CLAUDE.md", "README.md", "docs/adr/*.md"]
+tests = "tests/run-tests.sh --list"
+
+[[promise]]
+name = "stdin-and-tty-prompts-dissolve"
+says = "仅这一步就消解了绝大多数\"等输入\"——根本轮不到检测："
+source = "README.md:13"
+check = ["test stdin-EOF self-resolves y/N prompt, stdin-EOF self-resolves password prompt, stdin-EOF self-resolves npm-init prompt, no ctty: /dev/tty read fails fast, git pager not invoked"]
+
+[[promise]]
+name = "prompts-dissolve-themselves"
+says = "Prompts then dissolve themselves — stdin reads hit EOF, `/dev/tty` opens fail fast, pagers and wizards never start (`isatty()` is false) — and the watchdog only has to catch what remains: genuine hangs."
+source = "docs/adr/0002-dissolve-prompts-instead-of-detecting-them.md:3"
+check = ["test stdin-EOF self-resolves y/N prompt, no ctty: /dev/tty read fails fast, git pager not invoked, EOF-immune blocked prompt killed"]
+
+[[promise]]
+name = "pagers-never-start"
+says = "pager / 交互向导根本不会启动（`isatty()` 为假）。"
+source = "README.md:17"
+check = ["test git pager not invoked"]
+
+[[promise]]
+name = "busy-cpu-or-network-never-killed"
+says = "永不杀"
+source = "README.md:25"
+check = ["test cpu-busy silent NOT killed, net-active silent NOT killed"]
+
+[[promise]]
+name = "idle-connection-is-no-progress"
+says = "只持有空闲连接不算——卡在提示上的进程也常挂着 keepalive。"
+source = "README.md:30"
+check = ["test idle connection killed"]
+
+[[promise]]
+name = "no-nettop-gives-up-network"
+says = "`nettop` 不可用时自动放弃网络检测，行为退回到只看输出 + CPU。"
+source = "README.md:31"
+check = ["test no nettop: network detection given up"]
+
+[[promise]]
+name = "probe-before-kill"
+says = "判定卡住后，先**探测阻塞点**再杀：逐个询问操作系统进程组里每个进程阻塞在哪个 系统调用上——Linux 读 `/proc/<pid>/wchan` + `/proc/<pid>/syscall`（read 类调用 还会 readlink 出具体 fd 指向什么）；macOS 用 `sample` 取内核栈帧（对自己的子进 程免 root，被拒时退化为 ps 进程状态）。"
+source = "README.md:33"
+check = ["test probe reports blocked-at evidence"]
+
+[[promise]]
+name = "hook-skips"
+says = "hook 会**跳过**：后台任务（`run_in_background`）、含 `sudo` 的命令（GUI askpass 等用户点击时本来就安静）、已包装的命令、廉价只读命令（`ls`/`git status` 等）、 `STALL_GUARD_DISABLE=1` 时的一切。"
+source = "README.md:56"
+check = ["test hook skips run_in_background, hook skips sudo (GUI askpass), hook skips already wrapped, hook skips cheap command (git status), hook skips everything when STALL_GUARD_DISABLE=1"]
+
+[[promise]]
+name = "hook-touches-only-its-own-entry"
+says = "`stall-guard-hook enable|disable|status` 只增删**自己的**那一条 PreToolUse 条目，其他 hook 与配置一概不动；任何写入前自动备份 `settings.json.bak-<时间戳>`。"
+source = "README.md:101"
+check = ["test stall-guard-hook enable/status/disable round-trip, foreign hooks/pretooluse.py survives enable+disable; ours marked"]
+
+[[promise]]
+name = "permission-mirror-is-a-subset"
+says = "The mirror is a strict, conservative subset of Claude Code's matcher: exact rules, prefix (`:*`) rules with the documented word-boundary semantics, compound commands split on `&&` `||` `;` `|` `|&` `&` and newlines with every part required to match."
+source = "docs/adr/0004-hook-mirrors-permission-rules.md:13"
+kept = "ADR 0004's permission mirror is not built: hooks/pretooluse.py emits no permissionDecision"
+kept_until = "2027-03-14"
+
+[[promise]]
+name = "permission-mirror-fails-toward-a-prompt"
+says = "The failure direction is always \"one extra prompt\", never \"one extra allow\"."
+source = "docs/adr/0004-hook-mirrors-permission-rules.md:13"
+kept = "ADR 0004's permission mirror is not built: hooks/pretooluse.py emits no permissionDecision"
+kept_until = "2027-03-14"

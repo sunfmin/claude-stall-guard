@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "检测到卡住只能\"杀掉并报告\"，无法替你作答；自动应答请用 `yes |` / `expect`。",
+  "source": "README.md:154",
+  "why": "a limit stated to the user: the tool answers no prompt; nothing it does could break this"
+}

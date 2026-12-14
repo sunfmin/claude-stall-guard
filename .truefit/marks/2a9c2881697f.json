@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "Claude Code evaluates permission rules against the *rewritten* command (verified empirically, 2026-06: an allow rule for the original command stops matching once the hook wraps it; a deny rule on the original degrades to a confirmation prompt). So enabling the hook silently breaks every Bash allowlist entry the user has and defangs their deny rules.",
+  "source": "docs/adr/0004-hook-mirrors-permission-rules.md:3",
+  "why": "Claude Code's behaviour, ADR 0004's context, not this tool's"
+}
