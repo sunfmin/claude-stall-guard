@@ -2,10 +2,7 @@
 [gate]
 fast = "./gate.sh"
 fast_limit = 600
-regenerated = [".docfit/baseline.json"]
-
-[gate.left_out]
-slimfit = "no project file slimfit detects: Python scripts tested by shell scripts; its suite is to be written by hand"
+regenerated = [".docfit/baseline.json", ".slimfit/baseline.json"]
 
 # A cut writes the formula from the tag's source archive and pushes it to the tap.
 [cut]
