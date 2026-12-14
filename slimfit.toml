@@ -1,0 +1,15 @@
+# Written by hand: slimfit detects no project here (Python scripts without a
+# project file, tested by the shell suite tests/run-tests.sh).
+[[suite]]
+name = "stall-guard"
+preset = "python"
+sources = ["bin/stall-guard", "bin/stall-guard-hook", "hooks/*.py"]
+build_command = ""
+test_command = "tests/slimfit-test.sh"
+tests_report = { format = "junit", path = "$SLIMFIT_OUT/junit.xml" }
+coverage_report = { format = "lcov", path = "$SLIMFIT_OUT/lcov.info" }
+# The suite records no test's own lines, and mutmut mutates *.py files and
+# runs pytest, which this suite is not: no redundant-test tasks, no mutants.
+reach_report = { format = "lcov", path = "" }
+mutants_diff_flag = ""
+mutants_pick_flag = ""

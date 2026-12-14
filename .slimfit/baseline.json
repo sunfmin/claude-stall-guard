@@ -1,0 +1,21 @@
+{
+  "suites": {
+    "stall-guard": {
+      "prod_lines": 542,
+      "test_lines": 380,
+      "tests": 33,
+      "failures": 0,
+      "test_seconds": 12.304,
+      "covered_lines": 292,
+      "uncovered_lines": 99
+    }
+  },
+  "loosened": [],
+  "kept": [],
+  "measured": {
+    "stall-guard": {
+      "uncovered_lines": 99,
+      "test_seconds": 12.304
+    }
+  }
+}
