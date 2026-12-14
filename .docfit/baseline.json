@@ -1,7 +1,4 @@
 {
-  "docs/adr/0002-dissolve-prompts-instead-of-detecting-them.md": {
-    "paragraph": 687
-  },
   "docs/adr/0003-kill-and-report-the-agent-is-the-judge.md": {
     "paragraph": 752
   },

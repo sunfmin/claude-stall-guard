@@ -1,6 +1,8 @@
 # Dissolve prompts instead of detecting them
 
-The original design ran the child under a PTY and tried to *detect* interactive prompts (prompt regexes, a separate `--prompt-idle` threshold). But a PTY makes commands more interactive than their real execution environment — Claude Code's Bash tool is non-interactive, nobody can type an answer — so the PTY was manufacturing the very hangs we were detecting. We dropped the PTY and harden stdio instead: `stdin=/dev/null`, own session (no controlling terminal), piped stdout/stderr. Prompts then dissolve themselves — stdin reads hit EOF, `/dev/tty` opens fail fast, pagers and wizards never start (`isatty()` is false) — and the watchdog only has to catch what remains: genuine hangs.
+The original design ran the child under a PTY and tried to *detect* interactive prompts (prompt regexes, a separate `--prompt-idle` threshold). But a PTY makes commands more interactive than their real execution environment — Claude Code's Bash tool is non-interactive, nobody can type an answer — so the PTY was manufacturing the very hangs we were detecting.
+
+We dropped the PTY and harden stdio instead: `stdin=/dev/null`, own session (no controlling terminal), piped stdout/stderr. Prompts then dissolve themselves — stdin reads hit EOF, `/dev/tty` opens fail fast, pagers and wizards never start (`isatty()` is false) — and the watchdog only has to catch what remains: genuine hangs.
 
 ## Consequences
 
